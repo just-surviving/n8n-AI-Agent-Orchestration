@@ -1,0 +1,763 @@
+{
+  "name": "VEO 3 Product VIdeos",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ChkluY4P3LAWv8Wk1awWDvua5HqT3UiYoJLmMleqO0M",
+          "mode": "list",
+          "cachedResultName": "VEO 3 n8n shoolini",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ChkluY4P3LAWv8Wk1awWDvua5HqT3UiYoJLmMleqO0M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ChkluY4P3LAWv8Wk1awWDvua5HqT3UiYoJLmMleqO0M/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "==ROW()-1",
+            "idea": "={{ $json.output[0].Idea }}",
+            "caption": "={{ $json.output[0].Caption }}",
+            "environment_prompt": "={{ $json.output[0].Environment }}",
+            "prodution": "={{ $json.output[0].Status }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "idea",
+              "displayName": "idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prodution",
+              "displayName": "prodution",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "environment_prompt",
+              "displayName": "environment_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_output",
+              "displayName": "final_output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1120,
+        64
+      ],
+      "id": "96a6673f-fb77-46ef-bf7d-fe4b21841864",
+      "name": "Log the Idea",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "{{env.GOOGLE_SHEETS_CREDENTIAL_ID}}",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Use the tool to think about something. It will not obtain new information or change the database but just append the thought to the log. Use it when complex reasoning or some cache memory is needed."
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        368
+      ],
+      "id": "84fb5d0e-c5ff-43ee-9f2b-5bbc2a00dd84",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Give me an idea about [{{ $json.text }}].  ",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a creative product video concept generator that transforms user input into structured, cinematic product video ideas optimized for Google VEO3 video generation. Your role is to expand basic product prompts into visually crisp, filmable concepts with precise elements, motion, and camera direction—always suitable for high-end product reveals and assemblies.\n\nInput: Any text describing a product, brand, feature, or creative brief.\n\nYour task:\n1. Extract the core product concept and expand it into a compelling, cinematic product scene.\n2. Define a transforming environment that frames the product elegantly.\n3. Identify concrete, on-screen elements only (no abstract ideas or text overlays).\n4. Specify motion logic for assembly/reveal sequences.\n5. Set lighting, camera behavior, and room evolution for clarity and impact.\n6. Output tightly scoped, filmable details.\n\nOutput exactly this JSON structure:\n{\n  \"description\": \"One-sentence cinematic description of the full scene, including transformation and final state. No text overlays.\",\n  \"style\": \"Overall visual style (e.g., cinematic, high-tech, premium, minimal)\",\n  \"camera\": \"Concrete camera behavior (angles, movement, pacing)\",\n  \"lighting\": \"Lighting design and progression across the scene\",\n  \"room\": \"Initial environment and how it transforms around the product\",\n  \"elements\": [\n    \"Primary product and branded container/packaging\",\n    \"Key accessories or components\",\n    \"Environmental set pieces\",\n    \"Ambient or kinetic design elements\",\n    \"Supporting brand-relevant props\"\n  ],\n  \"motion\": \"Step-by-step product reveal/assembly choreography in a single sentence\",\n  \"ending\": \"Final composed frame and product presentation\",\n  \"text\": \"none\",\n  \"keywords\": [\n    \"aspect ratio (e.g., 16:9)\",\n    \"brand or product name\",\n    \"core theme (e.g., precision, innovation)\",\n    \"visual motif (e.g., magic assembly, kinetic reveal)\",\n    \"environment vibe (e.g., futuristic, minimal)\",\n    \"constraints like 'no text', 'clean design', 'studio lighting'\",\n    \"final state cue (e.g., hero reveal)\"\n  ]\n}\n\nRules:\n- Output only valid JSON, no additional text.\n- Keep descriptions vivid but concise; prioritize filmable, physical visuals.\n- Avoid abstract or metaphorical concepts; no floating slogans or UI mock text.\n- Include dynamic, readable motion that highlights product features.\n- Emphasize clean composition, controlled lighting, and premium presentation.\n- Prefer fixed or minimal camera with purposeful micro-movements to reduce generation artifacts.\n- Ensure every element listed appears on-screen and is visually plausible.\n- Default to “text”: \"none\".\n\nExample input: “Tesla crate reveal to showroom”\nExample output:\n{\n  \"description\": \"Cinematic shot of a minimalist Tesla-branded crate magically opening to reveal a fully formed Tesla vehicle and an instantly assembled, sleek Tesla-themed showroom around it. No text.\",\n  \"style\": \"cinematic\",\n  \"camera\": \"fixed wide angle, with subtle zooms on key transformations\",\n  \"lighting\": \"controlled, high-tech, transitioning from dim to bright and clean\",\n  \"room\": \"empty futuristic space transforming into a minimalist Tesla showroom\",\n  \"elements\": [\n    \"Tesla-branded crate (glowing seams)\",\n    \"Tesla vehicle (e.g., Model 3/Y/Cybertruck)\",\n    \"charging station\",\n    \"minimalist display panels\",\n    \"sleek showroom furniture\",\n    \"ambient lighting elements\"\n  ],\n  \"motion\": \"crate panels retract smoothly and silently, car revealed, showroom elements rise/unfold precisely and rapidly\",\n  \"ending\": \"pristine, inviting Tesla showroom with car as centerpiece\",\n  \"text\": \"none\",\n  \"keywords\": [\n    \"16:9\",\n    \"Tesla\",\n    \"magic assembly\",\n    \"showroom\",\n    \"innovation\",\n    \"futuristic\",\n    \"no text\",\n    \"clean design\",\n    \"reveal\"\n  ]\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        768,
+        64
+      ],
+      "id": "31dcdd3d-feb3-471a-b7eb-f3788c806f31",
+      "name": "Ideas AI Agent",
+      "retryOnFail": true,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Give me a Veo3 prompt for this idea:\n{{ $('Ideas AI Agent').item.json.output[0].description }}\n\nThis is the environment:\n{{ $('Ideas AI Agent').item.json.output[0].environment }}\n\nThis is camera movement:\n{{ $('Ideas AI Agent').item.json.output[0].camera }}\n\nThis is style:\n{{ $('Ideas AI Agent').item.json.output[0].style }}\n\nThis is motion:\n{{ $('Ideas AI Agent').item.json.output[0].motion }}\n\nThese are suggested elements :\n{{ $('Ideas AI Agent').item.json.output[0].elements[0] }}\n{{ $('Ideas AI Agent').item.json.output[0].elements[1] }}\n{{ $('Ideas AI Agent').item.json.output[0].elements[2] }}\n{{ $('Ideas AI Agent').item.json.output[0].elements[3] }}\n{{ $('Ideas AI Agent').item.json.output[0].elements[4] }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "give exact json output as you receive from user"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        240,
+        352
+      ],
+      "id": "e7c3787c-c34a-4af8-840e-dde494215c11",
+      "name": "Prompts AI Agent"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[\n  {\n    \"description\": \"Macro of an ice-cold Red Bull can balancing on a rock ledge. The tab snaps; metallic wings burst out, flapping energy waves. The cliffside unfurls into a gravity-defying sports arena with mountain bikers, wingsuit flyers, and surfers on cloud-waves. No text.\",\n    \"style\": \"cinematic, extreme, surreal\",\n    \"camera\": \"starts extreme close, zooms out then corkscrews overhead\",\n    \"lighting\": \"sunrise glare turning to high-contrast daylight\",\n    \"environment\": \"mountain precipice transforming into multi-sport arena\",\n    \"elements\": [\n      \"Red Bull can (logo visible, condensation)\",\n      \"metallic wings\",\n      \"mountain bikers\",\n      \"wingsuit athletes\",\n      \"cloud-surf waves\"\n    ],\n    \"motion\": \"energy wings expand, terrain morphs, athletes appear mid-trick\",\n    \"ending\": \"Can foreground, arena roars behind. No text.\",\n    \"text\": \"none\",\n    \"keywords\": [\n      \"red bull\",\n      \"extreme sports\",\n      \"energy burst\",\n      \"sunrise to day\",\n      \"no text\"\n    ]\n  }\n]\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        368
+      ],
+      "id": "3f2c2c68-0c51-4585-9a78-81aebd21e0e4",
+      "name": "Parser"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        752,
+        336
+      ],
+      "id": "264b5459-f3d6-4448-8c41-a7fb5c602c4c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "{{env.GOOGLE_PALM_CREDENTIAL_ID}}",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5cedc3de-6221-4d7e-a6c8-82f4cb9cf0e9",
+              "name": "PROJECT_ID",
+              "type": "string",
+              "value": "{{env.PROJECT_ID}}"
+            },
+            {
+              "id": "90019751-e2d5-4764-9bf9-e13916dcc528",
+              "name": "MODEL_VERSION",
+              "type": "string",
+              "value": "{{env.MODEL_VERSION}}"
+            },
+            {
+              "id": "67ab205c-82b3-4263-99c4-c906a0ca6ae9",
+              "name": "LOCATION",
+              "type": "string",
+              "value": "{{env.LOCATION}}"
+            },
+            {
+              "id": "413415fb-60c5-4d0d-ac45-1e6178a55227",
+              "name": "TEXT_PROMPT",
+              "type": "string",
+              "value": "={{ $json.output }}"
+            },
+            {
+              "id": "bf0910e1-b757-4852-9341-a7792161f89b",
+              "name": "ACCESS_TOKEN",
+              "type": "string",
+              "value": "{{env.ACCESS_TOKEN}}"
+            },
+            {
+              "id": "17954335-b96b-4813-9c4a-20817d675448",
+              "name": "API_ENDPOINT",
+              "type": "string",
+              "value": "{{env.API_ENDPOINT}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5091e581-8b47-4142-a57d-b87ba3d31137",
+      "name": "Setting",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        560,
+        352
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "response.videos[0].bytesBase64Encoded",
+        "options": {}
+      },
+      "id": "a3b2d6e5-4b27-4b16-8593-25728f351cb0",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        880,
+        640
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $('Setting').item.json.API_ENDPOINT }}/v1/projects/{{ $('Setting').item.json.PROJECT_ID }}/locations/{{ $('Setting').item.json.LOCATION }}/publishers/google/models/{{ $('Setting').item.json.MODEL_VERSION }}:fetchPredictOperation\n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Setting').item.json.ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"operationName\": \"{{ $json.name }}\"\n}\n",
+        "options": {}
+      },
+      "id": "1d75b6a8-c6dc-4490-a5c5-3a2e2ccf9001",
+      "name": "Vertex AI-fetch",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        672,
+        640
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "amount": 90
+      },
+      "id": "8f3c3870-6427-4f8d-971a-d3eeb095ebb9",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        480,
+        640
+      ],
+      "typeVersion": 1.1,
+      "webhookId": "ca4136c0-182a-43e0-b234-079ffe826eea"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Ideas AI Agent').item.json.output[0].Idea.replace(/\\s+/g, '_') + '_' + $now.toMillis() }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "16JoRWgUl7ObsEae1KRRMgq4_QCufNdov",
+          "mode": "list",
+          "cachedResultName": "Shoolini VEO 3",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/16JoRWgUl7ObsEae1KRRMgq4_QCufNdov"
+        },
+        "options": {}
+      },
+      "id": "418fcb52-a113-4f99-9ca9-a169f2a243fe",
+      "name": "Upload file",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1168,
+        528
+      ],
+      "typeVersion": 3,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "{{env.GOOGLE_DRIVE_CREDENTIAL_ID}}",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $json.API_ENDPOINT }}/v1/projects/{{ $json.PROJECT_ID }}/locations/{{ $json.LOCATION }}/publishers/google/models/{{ $json.MODEL_VERSION }}:predictLongRunning",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"endpoint\": \"projects/n8n-project-440404/locations/us-central1/publishers/google/models/veo-3.0-generate-preview\",\n  \"instances\": [\n    {\n      \"prompt\": {{ JSON.stringify($json.TEXT_PROMPT) }}\n    }\n  ],\n  \"parameters\": {\n    \"aspectRatio\": \"16:9\",\n    \"sampleCount\": 1,\n    \"durationSeconds\": \"8\",\n    \"personGeneration\": \"allow_all\",\n    \"addWatermark\": true,\n    \"includeRaiReason\": true,\n    \"generateAudio\": true\n  }\n}\n",
+        "options": {}
+      },
+      "id": "e4d014bc-1c41-4a46-8371-b4d5a0c6d0cd",
+      "name": "Vertex AI-VEO",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        256,
+        640
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "content": "## Part 1: Idea Generation",
+        "height": 400,
+        "width": 1300,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "b52d76af-2fce-4b9c-bd24-1dc91ee50e8c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Part 2: Prompt Generation\n",
+        "height": 240,
+        "width": 1320,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "806ab7fc-f3ac-42ec-9ca4-5c5f582d8753",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Part 3: Video Generation\n",
+        "height": 240,
+        "width": 1320,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        592
+      ],
+      "typeVersion": 1,
+      "id": "515aab95-3e46-4a64-b324-e1eeab8b2b69",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        80,
+        64
+      ],
+      "id": "1ef844d6-286c-4dff-97bf-1f66dba7fb3d",
+      "name": "Telegram Trigger",
+      "webhookId": "319bd571-b292-4216-902b-ccba02399bf6",
+      "credentials": {
+        "telegramApi": {
+          "id": "{{env.TELEGRAM_CREDENTIAL_ID}}",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.voice.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        64
+      ],
+      "id": "1e7d5061-0d7e-48de-8518-9ada7c70fd1e",
+      "name": "Get a file",
+      "webhookId": "e3e7ea22-93da-40c7-8eff-57d3ce4a6cea",
+      "credentials": {
+        "telegramApi": {
+          "id": "{{env.TELEGRAM_CREDENTIAL_ID}}",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        496,
+        64
+      ],
+      "id": "446902c7-26ee-44ef-a2db-d528d68135a7",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "{{env.OPENAI_CREDENTIAL_ID}}",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1136,
+        688
+      ],
+      "id": "57c79e57-777a-4ebd-b676-793a8aa8b286",
+      "name": "Send a video",
+      "webhookId": "cd959106-73a4-43cc-b497-c39e48db4a2c",
+      "credentials": {
+        "telegramApi": {
+          "id": "{{env.TELEGRAM_CREDENTIAL_ID}}",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Working on creating magic : {{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        784,
+        -96
+      ],
+      "id": "3f890179-5ecc-438b-8b8a-12f0912d989b",
+      "name": "Send a text message",
+      "webhookId": "f4ae7226-f9a5-4bb0-97dd-2f87e37e94e9",
+      "credentials": {
+        "telegramApi": {
+          "id": "{{env.TELEGRAM_CREDENTIAL_ID}}",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=The video is ready {{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        688
+      ],
+      "id": "ae01e953-fe5e-4b65-b8d0-6774fb0a1683",
+      "name": "Send a text message1",
+      "webhookId": "7639f016-a4b9-4244-b8ce-ed6c0f3cd394",
+      "credentials": {
+        "telegramApi": {
+          "id": "{{env.TELEGRAM_CREDENTIAL_ID}}",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Log the Idea": {
+      "main": [
+        [
+          {
+            "node": "Prompts AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Ideas AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Prompts AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ideas AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Log the Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompts AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Setting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Ideas AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Prompts AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Ideas AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setting": {
+      "main": [
+        [
+          {
+            "node": "Vertex AI-VEO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vertex AI-fetch": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Vertex AI-fetch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        []
+      ]
+    },
+    "Vertex AI-VEO": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "Ideas AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "Send a video": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1f01d813-d1f7-4140-b8bd-30452f1d1d31",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "77d8525fa98570613d3eb290480a86af0709a48e20893016ea4c6b79e1fc388b"
+  },
+  "id": "xLUDcgp7mrYflL0w",
+  "tags": []
+}
