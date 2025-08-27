@@ -9,7 +9,7 @@ The workflow integrates multiple services (AI, cloud storage, messaging) to prov
 
 - 🎤 **Voice Input via Telegram** → send an idea as a voice note.  
 - 📝 **Transcription with OpenAI** → voice converted into text.  
-- 🤖 **AI Agents (LangChain + Gemini)** → expand raw ideas into cinematic video concepts.  
+- 🤖 **AI Agents (Gemini VE03)** → expand raw ideas into cinematic video concepts.  
 - 🎥 **Google Vertex AI VEO** → generates high-quality preview videos from structured prompts.  
 - ☁️ **Google Drive Integration** → auto-upload generated videos.  
 - 📲 **Telegram Bot Delivery** → sends back the final video to the user.  
